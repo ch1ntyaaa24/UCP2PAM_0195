@@ -42,4 +42,37 @@ fun NavGraph() {
     val toLogin: () -> Unit = {
         nav.navigate(Routes.LOGIN) { popUpTo(0) { inclusive = true } }
     }
-
+    NavHost(nav, startDestination = if (loggedIn) Routes.LIST else Routes.LOGIN) {
+        composable(Routes.LOGIN) {
+            LoginScreen(onLoginSuccess = {
+                nav.navigate(Routes.LIST) { popUpTo(Routes.LOGIN) { inclusive = true } }
+            })
+        }
+        composable(Routes.LIST) {
+            KatalogListScreen(
+                onAdd = { nav.navigate(Routes.ADD) },
+                onDetail = { nav.navigate(Routes.detail(it)) },
+                onLogout = toLogin
+            )
+        }
+        composable(Routes.DETAIL, arguments = listOf(navArgument("id") { type = NavType.IntType })) {
+            KatalogDetailScreen(
+                id = it.arguments!!.getInt("id"),
+                onBack = { nav.popBackStack() },
+                onEdit = { id -> nav.navigate(Routes.edit(id)) },
+                onUnauthorized = toLogin
+            )
+        }
+        composable(Routes.ADD) {
+            KatalogFormScreen(null, onDone = { nav.popBackStack() }, onBack = { nav.popBackStack() }, onUnauthorized = toLogin)
+        }
+        composable(Routes.EDIT, arguments = listOf(navArgument("id") { type = NavType.IntType })) {
+            KatalogFormScreen(
+                it.arguments!!.getInt("id"),
+                onDone = { nav.popBackStack(Routes.LIST, inclusive = false) },
+                onBack = { nav.popBackStack() },
+                onUnauthorized = toLogin
+            )
+        }
+    }
+}
