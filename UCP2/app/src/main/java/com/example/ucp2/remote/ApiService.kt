@@ -14,18 +14,5 @@ interface ApiService {
     @POST("auth/login")
     suspend fun login(@Body body: LoginRequest): Response<LoginResponse>
 
-    @GET("katalog")
-    suspend fun getKatalog(@Query("search") search: String? = null): Response<KatalogListResponse>
 
-    @GET("katalog/{id}")
-    suspend fun getKatalogById(@Path("id") id: Int): Response<KatalogResponse>
-
-    @POST("katalog")
-    suspend fun createKatalog(@Body body: Katalog): Response<KatalogResponse>
-
-    @PUT("katalog/{id}")
-    suspend fun updateKatalog(@Path("id") id: Int, @Body body: Katalog): Response<KatalogResponse>
-
-    @DELETE("katalog/{id}")
-    suspend fun deleteKatalog(@Path("id") id: Int): Response<Unit>
 }
