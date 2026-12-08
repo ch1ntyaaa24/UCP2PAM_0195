@@ -17,5 +17,7 @@ interface ApiService {
     @GET("katalog")
     suspend fun getKatalog(@Query("search") search: String? = null): Response<KatalogListResponse>
 
+    @GET("katalog/{id}")
+    suspend fun getKatalogById(@Path("id") id: Int): Response<KatalogResponse>
 
 }
