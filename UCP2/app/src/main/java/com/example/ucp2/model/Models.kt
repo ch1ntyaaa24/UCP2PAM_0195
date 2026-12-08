@@ -13,6 +13,3 @@ data class Katalog(
     val stok: Int = 0,
     val deskripsi: String? = null
 )
-
-data class KatalogListResponse(val data: List<Katalog> = emptyList())
-data class KatalogResponse(val data: Katalog? = null, val message: String? = null)
