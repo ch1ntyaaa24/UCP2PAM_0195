@@ -24,3 +24,22 @@ object Routes {
     fun edit(id: Int) = "form/$id"
     fun detail(id: Int) = "detail/$id"
 }
+
+@Composable
+fun NavGraph() {
+    val context = LocalContext.current
+    // Cek token tersimpan: ada -> ke daftar, tidak ada -> Login
+    val hasToken by produceState<Boolean?>(null) {
+        value = !TokenManager(context).token.first().isNullOrBlank()
+    }
+    val loggedIn = hasToken
+    if (loggedIn == null) {
+        Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator() }
+        return
+    }
+
+    val nav = rememberNavController()
+    val toLogin: () -> Unit = {
+        nav.navigate(Routes.LOGIN) { popUpTo(0) { inclusive = true } }
+    }
+
