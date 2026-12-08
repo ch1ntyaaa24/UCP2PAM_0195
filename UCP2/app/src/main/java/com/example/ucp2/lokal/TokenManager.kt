@@ -14,7 +14,4 @@ class TokenManager(private val context: Context) {
 
     val token: Flow<String?> = context.dataStore.data.map { it[key] }
 
-    suspend fun save(token: String) = context.dataStore.edit { it[key] = token }
-
-    suspend fun clear() = context.dataStore.edit { it.remove(key) }
 }
