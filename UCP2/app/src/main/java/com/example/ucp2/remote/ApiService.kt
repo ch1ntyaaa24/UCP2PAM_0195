@@ -23,5 +23,8 @@ interface ApiService {
     @POST("katalog")
     suspend fun createKatalog(@Body body: Katalog): Response<KatalogResponse>
 
+    @PUT("katalog/{id}")
+    suspend fun updateKatalog(@Path("id") id: Int, @Body body: Katalog): Response<KatalogResponse>
+
 
 }
