@@ -26,5 +26,6 @@ interface ApiService {
     @PUT("katalog/{id}")
     suspend fun updateKatalog(@Path("id") id: Int, @Body body: Katalog): Response<KatalogResponse>
 
-
+    @DELETE("katalog/{id}")
+    suspend fun deleteKatalog(@Path("id") id: Int): Response<Unit>
 }
