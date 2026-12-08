@@ -26,5 +26,20 @@ class AppRepository(private val api: ApiService) {
 
     suspend fun deleteKatalog(id: Int): Result<Unit> = safe { api.deleteKatalog(id) }
 
+    @Suppress("UNCHECKED_CAST")
+    private suspend fun <T> safe(call: suspend () -> Response<T>): Result<T> = try {
+        val r = call()
+        if (r.isSuccessful) Result.success(r.body() as T)
+        else Result.failure(ApiException(r.code(), parseError(r.errorBody(), r.code())))
+    } catch (e: IOException) {
+        Result.failure(ApiException(-1, "Tidak dapat terhubung ke server"))
+    } catch (e: Exception) {
+        Result.failure(ApiException(-2, e.message ?: "Terjadi kesalahan"))
+    }
 
+    private fun parseError(body: ResponseBody?, code: Int): String = try {
+        JSONObject(body?.string().orEmpty()).optString("message").ifBlank { "Terjadi kesalahan (kode $code)" }
+    } catch (e: Exception) {
+        "Terjadi kesalahan (kode $code)"
+    }
 }
