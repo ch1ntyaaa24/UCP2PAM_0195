@@ -14,5 +14,8 @@ interface ApiService {
     @POST("auth/login")
     suspend fun login(@Body body: LoginRequest): Response<LoginResponse>
 
+    @GET("katalog")
+    suspend fun getKatalog(@Query("search") search: String? = null): Response<KatalogListResponse>
+
 
 }
